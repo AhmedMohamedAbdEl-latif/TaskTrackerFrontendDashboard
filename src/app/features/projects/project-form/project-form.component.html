@@ -1,0 +1,38 @@
+<app-page-header [title]="isEditMode() ? 'Edit Project' : 'Create Project'" subtitle="Fill in the project details below.">
+  @if (isEditMode()) {
+    <a actions [routerLink]="['/projects', projectId()]" class="btn btn--secondary">Back to project</a>
+  } @else {
+    <a actions routerLink="/projects" class="btn btn--secondary">Cancel</a>
+  }
+</app-page-header>
+
+@if (error()) {
+  <app-error-state [message]="error()!" (retry)="ngOnInit()" />
+} @else if (!loading()) {
+  <form class="project-form panel" [formGroup]="form" (ngSubmit)="submit()">
+    <div class="field">
+      <label for="name">Project Name</label>
+      <input id="name" type="text" formControlName="name" placeholder="e.g. Website Redesign" />
+      @if (form.controls.name.invalid && form.controls.name.touched) {
+        <span class="field__error">Project name is required.</span>
+      }
+    </div>
+
+    @if (isSuperAdmin() && !isEditMode()) { <div class="field">
+      <label for="ownerId">Owner</label>
+      <select id="ownerId" formControlName="ownerId">
+        <option [ngValue]="null" disabled>Select an owner</option>
+        @for (u of users(); track u.id) { @if (u.isActive) { <option [ngValue]="u.id">{{ u.name }}</option> } }
+      </select>
+      @if (form.controls.ownerId.invalid && form.controls.ownerId.touched) {
+        <span class="field__error">Owner is required.</span>
+      }
+    </div> }
+
+    <div class="project-form__actions">
+      <button type="submit" class="btn btn--primary" [disabled]="saving()">
+        {{ saving() ? 'Saving...' : (isEditMode() ? 'Save Changes' : 'Create Project') }}
+      </button>
+    </div>
+  </form>
+}

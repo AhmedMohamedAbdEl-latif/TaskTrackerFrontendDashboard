@@ -1,0 +1,22 @@
+<app-page-header title="Comments" subtitle="All comments across every task."></app-page-header>
+
+@if (error()) {
+  <app-error-state [message]="error()!" (retry)="load()" />
+} @else if (loading()) {
+  <app-skeleton variant="list" [count]="6" />
+} @else if (sortedComments().length === 0) {
+  <app-empty-state title="No recent comments" />
+} @else {
+  <ul class="comment-list">
+    @for (c of sortedComments(); track c.id) {
+      <li class="comment-item">
+        <div class="comment-item__top">
+          <span class="comment-item__author">{{ c.userName ?? 'User #' + c.userId }}</span>
+          @if (c.createdAt) { <span class="comment-item__time">{{ c.createdAt | date: 'short' }}</span> }
+        </div>
+        <p class="comment-item__content">{{ c.content }}</p>
+        <a [routerLink]="['/tasks', c.taskId]" class="comment-item__task">On: {{ c.taskTitle ?? 'Task #' + c.taskId }}</a>
+      </li>
+    }
+  </ul>
+}

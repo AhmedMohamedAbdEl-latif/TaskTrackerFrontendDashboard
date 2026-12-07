@@ -1,0 +1,50 @@
+<app-page-header title="Tasks" subtitle="All tasks across every project.">
+  @if (isAdmin()) {
+    <a actions routerLink="/tasks/create" class="btn btn--primary">+ New Task</a>
+  }
+</app-page-header>
+
+@if (error()) {
+  <app-error-state [message]="error()!" (retry)="load()" />
+} @else {
+  <div class="toolbar">
+    <input
+      type="search"
+      class="toolbar__search"
+      placeholder="Search tasks..."
+      [value]="searchTerm()"
+      (input)="searchTerm.set($any($event.target).value)"
+      aria-label="Search tasks" />
+  </div>
+
+  <app-dashboard-filters
+    [projects]="projects()"
+    [users]="users()"
+    [filters]="filters()"
+    (filtersChange)="filters.set($event)" />
+
+  @if (loading()) {
+    <app-skeleton variant="table" [count]="8" />
+  } @else if (filteredTasks().length === 0) {
+    <app-empty-state title="No tasks found" />
+  } @else {
+    <div class="panel">
+      <table class="task-table">
+        <thead>
+          <tr><th>Task</th><th>Project</th><th>Assignee</th><th>Status</th><th>Due</th></tr>
+        </thead>
+        <tbody>
+          @for (t of filteredTasks(); track t.id) {
+            <tr [routerLink]="['/tasks', t.id]" class="task-table__row">
+              <td class="task-table__title">{{ t.title }}</td>
+              <td>{{ t.projectName ?? '—' }}</td>
+              <td>{{ t.assignedUserName ?? 'Unassigned' }}</td>
+              <td><app-status-badge [status]="t.status" /></td>
+              <td>{{ t.dueDate ? (t.dueDate | date: 'MMM d, y') : '—' }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+}

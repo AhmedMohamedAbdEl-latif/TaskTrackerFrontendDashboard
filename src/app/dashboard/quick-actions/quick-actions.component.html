@@ -1,0 +1,11 @@
+<section class="panel">
+  <h2 class="panel__title">Quick Actions</h2>
+  <div class="actions-grid">
+    @for (a of actions(); track a.route) {
+      <a [routerLink]="a.route" class="action-btn">
+        <lucide-angular [img]="a.icon" [size]="18" />
+        <span>{{ a.label }}</span>
+      </a>
+    }
+  </div>
+</section>

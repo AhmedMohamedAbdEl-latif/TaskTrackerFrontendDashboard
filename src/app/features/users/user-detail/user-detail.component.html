@@ -1,0 +1,62 @@
+@if (user(); as u) {
+  <a routerLink="/users" class="back-link">&larr; Back to Users</a>
+
+  <div class="user-header">
+    <div class="user-header__identity">
+      <div class="user-header__avatar">{{ initials(u.name) }}</div>
+      <div>
+        <h1>{{ u.name }}</h1>
+        <span class="user-header__email">{{ u.email }}</span>
+        <span class="user-header__role">{{ u.isSuperAdmin ? 'SuperAdmin' : 'User' }} · {{ u.isActive ? 'Active' : 'Inactive' }}</span>
+      </div>
+    </div>
+    <div class="user-header__actions">
+      <a [routerLink]="['/users', u.id, 'edit']" class="btn btn--secondary">Edit</a>
+      <button type="button" class="btn btn--danger" (click)="toggleActive()" [disabled]="deleting()">
+        {{ deleting() ? 'Saving...' : (u.isActive ? 'Deactivate' : 'Reactivate') }}
+      </button>
+    </div>
+  </div>
+
+  <div class="user-stats">
+    <div class="user-stats__item">
+      <span class="user-stats__value">{{ tasks().length }}</span>
+      <span class="user-stats__label">Assigned Tasks</span>
+    </div>
+    <div class="user-stats__item">
+      <span class="user-stats__value">{{ completedCount() }}</span>
+      <span class="user-stats__label">Completed</span>
+    </div>
+    <div class="user-stats__item">
+      <span class="user-stats__value" [class.danger]="overdueCount() > 0">{{ overdueCount() }}</span>
+      <span class="user-stats__label">Overdue</span>
+    </div>
+  </div>
+
+  <section class="panel">
+    <h2 class="panel__title">Active Tasks</h2>
+    @if (activeTasks().length === 0) {
+      <app-empty-state title="No active tasks assigned" />
+    } @else {
+      <table class="task-table">
+        <thead>
+          <tr><th>Task</th><th>Project</th><th>Status</th><th>Due</th></tr>
+        </thead>
+        <tbody>
+          @for (t of activeTasks(); track t.id) {
+            <tr [routerLink]="['/tasks', t.id]" class="task-table__row">
+              <td class="task-table__title">{{ t.title }}</td>
+              <td>{{ t.projectName ?? '—' }}</td>
+              <td><app-status-badge [status]="t.status" /></td>
+              <td>{{ t.dueDate ? (t.dueDate | date: 'MMM d, y') : '—' }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  </section>
+} @else if (error()) {
+  <app-error-state [message]="error()!" (retry)="load()" />
+} @else if (loading()) {
+  <app-skeleton variant="list" [count]="4" />
+}

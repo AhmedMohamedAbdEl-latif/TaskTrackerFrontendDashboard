@@ -1,0 +1,14 @@
+.error-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 32px 16px;
+  text-align: center;
+}
+
+.error-state__message {
+  color: var(--color-danger);
+  margin: 0;
+  font-size: 14px;
+}

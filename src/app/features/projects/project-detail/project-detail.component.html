@@ -1,0 +1,58 @@
+@if (project(); as p) {
+  <app-page-header [title]="p.name" [subtitle]="'Project #' + p.id">
+    <ng-container actions>
+      @if (permissions().has('Members.Read')) { <a [routerLink]="['/projects', p.id, 'members']" class="btn btn--secondary">Members</a> }
+      @if (permissions().has('Reports.Read')) { <a [routerLink]="['/projects', p.id, 'reports']" class="btn btn--secondary">Report</a> }
+      @if (permissions().has('Audit.Read')) { <a [routerLink]="['/projects', p.id, 'audit']" class="btn btn--secondary">Activity</a> }
+      @if (canManageProject() && permissions().has('Projects.Update')) { <a [routerLink]="['/projects', p.id, 'edit']" class="btn btn--secondary">Edit</a> }
+      @if (canManageProject() && permissions().has('Tasks.Create')) { <a [routerLink]="['/tasks/create']" [queryParams]="{ projectId: p.id }" class="btn btn--primary">+ New Task</a> }
+    </ng-container>
+  </app-page-header>
+
+
+  <div class="project-summary">
+    <div class="project-summary__progress">
+      <div class="project-summary__top">
+        <span>Progress</span>
+        <span>{{ progressPercent() }}%</span>
+      </div>
+      <app-progress-bar [value]="progressPercent()" [danger]="overdueCount() > 0" />
+      <span class="project-summary__note">{{ completedTasks() }} / {{ totalTasks() }} tasks completed</span>
+    </div>
+    <div class="project-summary__stat">
+      <span class="project-summary__stat-value">{{ totalTasks() }}</span>
+      <span class="project-summary__stat-label">Total Tasks</span>
+    </div>
+    <div class="project-summary__stat">
+      <span class="project-summary__stat-value" [class.danger]="overdueCount() > 0">{{ overdueCount() }}</span>
+      <span class="project-summary__stat-label">Overdue</span>
+    </div>
+  </div>
+
+  <section class="panel">
+    <h2 class="panel__title">Tasks in this project</h2>
+    @if (tasks().length === 0) {
+      <app-empty-state title="No tasks in this project yet" actionLabel="Create Task" />
+    } @else {
+      <table class="task-table">
+        <thead>
+          <tr><th>Task</th><th>Assignee</th><th>Status</th><th>Due</th></tr>
+        </thead>
+        <tbody>
+          @for (t of tasks(); track t.id) {
+            <tr [routerLink]="['/tasks', t.id]" class="task-table__row">
+              <td class="task-table__title">{{ t.title }}</td>
+              <td>{{ t.assignedUserName ?? 'Unassigned' }}</td>
+              <td><app-status-badge [status]="t.status" /></td>
+              <td>{{ t.dueDate ? (t.dueDate | date: 'MMM d, y') : '—' }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  </section>
+} @else if (error()) {
+  <app-error-state [message]="error()!" (retry)="load()" />
+} @else if (loading()) {
+  <app-skeleton variant="list" [count]="5" />
+}

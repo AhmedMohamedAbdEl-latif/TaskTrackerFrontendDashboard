@@ -1,0 +1,64 @@
+<app-page-header [title]="isEditMode() ? 'Edit Task' : 'Create Task'" subtitle="Fill in the task details below.">
+  <a actions routerLink="/tasks" class="btn btn--secondary">Cancel</a>
+</app-page-header>
+
+@if (error()) {
+  <app-error-state [message]="error()!" (retry)="ngOnInit()" />
+} @else if (!loading()) {
+  <form class="task-form panel" [formGroup]="form" (ngSubmit)="submit()">
+    <div class="field">
+      <label for="title">Title</label>
+      <input id="title" type="text" formControlName="title" placeholder="e.g. Fix authentication bug" />
+      @if (form.controls.title.invalid && form.controls.title.touched) {
+        <span class="field__error">Title is required.</span>
+      }
+    </div>
+
+    <div class="field">
+      <label for="description">Description</label>
+      <textarea id="description" rows="3" formControlName="description" placeholder="Describe the task..."></textarea>
+      @if (form.controls.description.invalid && form.controls.description.touched) { <span class="field__error">Description is required.</span> }
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="projectId">Project</label>
+        <select id="projectId" formControlName="projectId" (change)="projectChanged()">
+          <option [ngValue]="null" disabled>Select a project</option>
+          @for (p of projects(); track p.id) { <option [ngValue]="p.id">{{ p.name }}</option> }
+        </select>
+        @if (form.controls.projectId.invalid && form.controls.projectId.touched) {
+          <span class="field__error">Project is required.</span>
+        }
+      </div>
+
+      <div class="field">
+        <label for="assignedUserId">Assignee</label>
+        <select id="assignedUserId" formControlName="assignedUserId" [disabled]="!canAssignTask()">
+            <option [ngValue]="null" disabled>Select a project member</option>
+            @for (u of users(); track u.id) { <option [ngValue]="u.id">{{ u.name }}</option> }
+          </select>
+        @if (form.controls.assignedUserId.invalid && form.controls.assignedUserId.touched) { <span class="field__error">Choose an active project member.</span> }
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="status">Status</label>
+        <input id="status" [value]="isEditMode() ? form.controls.status.value : 'ToDo'" disabled readonly />
+      </div>
+
+      <div class="field">
+        <label for="dueDate">Due Date</label>
+        <input id="dueDate" type="date" formControlName="dueDate" />
+        @if (form.controls.dueDate.invalid && form.controls.dueDate.touched) { <span class="field__error">Due date is required.</span> }
+      </div>
+    </div>
+
+    <div class="task-form__actions">
+      <button type="submit" class="btn btn--primary" [disabled]="saving() || membersLoading() || !canSaveTask()">
+        {{ saving() ? 'Saving...' : (isEditMode() ? 'Save Changes' : 'Create Task') }}
+      </button>
+    </div>
+  </form>
+}

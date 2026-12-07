@@ -1,0 +1,28 @@
+@keyframes shimmer {
+  0% { background-position: -200px 0; }
+  100% { background-position: 200px 0; }
+}
+
+.skeleton {
+  display: grid;
+  gap: 12px;
+}
+
+.skeleton--card {
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+}
+
+.skeleton__card,
+.skeleton__row,
+.skeleton__line,
+.skeleton__chart {
+  background: linear-gradient(90deg, var(--surface-muted) 25%, var(--surface-hover) 37%, var(--surface-muted) 63%);
+  background-size: 400px 100%;
+  animation: shimmer 1.4s ease infinite;
+  border-radius: 12px;
+}
+
+.skeleton__card { height: 96px; }
+.skeleton__row { height: 48px; border-radius: 8px; }
+.skeleton__line { height: 16px; border-radius: 6px; }
+.skeleton__chart { height: 240px; border-radius: 16px; }

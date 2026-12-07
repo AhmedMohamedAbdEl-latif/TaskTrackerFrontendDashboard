@@ -1,0 +1,28 @@
+<section class="panel panel--danger">
+  <h2 class="panel__title">{{ heading() }}</h2>
+
+  @if (loading()) {
+    <app-skeleton variant="list" [count]="3" />
+  } @else if (tasks().length === 0) {
+    <app-empty-state title="Great! No overdue tasks." subtitle="You're all caught up." />
+  } @else {
+    <ul class="overdue-list">
+      @for (t of tasks(); track t.id) {
+        <li [routerLink]="['/tasks', t.id]" class="overdue-item">
+          <div class="overdue-item__main">
+            <span class="overdue-item__title">{{ t.title }}</span>
+            <span class="overdue-item__project">Project: {{ t.projectName ?? '—' }}</span>
+            <span class="overdue-item__assignee">Assigned to: {{ t.assignedUserName ?? 'Unassigned' }}</span>
+          </div>
+          <div class="overdue-item__side">
+            <app-status-badge [status]="t.status" />
+            <span class="overdue-item__due">
+              Due {{ t.dueDate ? (t.dueDate | date: 'MMM d, y') : '—' }}
+              @if (daysOverdue(t.dueDate) > 0) { · {{ daysOverdue(t.dueDate) }}d overdue }
+            </span>
+          </div>
+        </li>
+      }
+    </ul>
+  }
+</section>

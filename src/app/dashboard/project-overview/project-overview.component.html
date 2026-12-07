@@ -1,0 +1,32 @@
+<section class="panel">
+  <div class="panel__header">
+    <h2 class="panel__title">{{ heading() }}</h2>
+    <a routerLink="/projects" class="panel__link">View All</a>
+  </div>
+
+  @if (caption()) { <p class="panel__caption">{{ caption() }}</p> }
+
+  @if (loading()) {
+    <app-skeleton variant="list" [count]="4" />
+  } @else if (projects().length === 0) {
+    <app-empty-state [title]="emptyTitle()" [subtitle]="emptySubtitle()" [actionLabel]="emptyActionLabel()" />
+  } @else {
+    <ul class="project-list">
+      @for (p of projects(); track p.project.id) {
+        <li class="project-item">
+          <a [routerLink]="['/projects', p.project.id]" class="project-item__link">
+            <div class="project-item__top">
+              <span class="project-item__name">{{ p.project.name }}</span>
+              <span class="project-item__percent">{{ p.progressPercent }}%</span>
+            </div>
+            <app-progress-bar [value]="p.progressPercent" [danger]="p.overdueTasks > 0" />
+            <div class="project-item__meta">
+              <span>{{ p.completedTasks }} / {{ p.totalTasks }} tasks completed</span>
+              @if (p.overdueTasks > 0) { <span class="project-item__overdue">{{ p.overdueTasks }} overdue</span> }
+            </div>
+          </a>
+        </li>
+      }
+    </ul>
+  }
+</section>

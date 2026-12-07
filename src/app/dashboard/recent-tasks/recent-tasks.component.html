@@ -1,0 +1,51 @@
+<section class="panel">
+  <div class="panel__header">
+    <h2 class="panel__title">{{ heading() }}</h2>
+    <a routerLink="/tasks" class="panel__link">View All Tasks</a>
+  </div>
+
+  @if (loading()) {
+    <app-skeleton variant="table" [count]="5" />
+  } @else if (tasks().length === 0) {
+    <app-empty-state title="No tasks found" />
+  } @else {
+    <table class="task-table">
+      <thead>
+        <tr>
+          <th>Task</th>
+          <th>Project</th>
+          <th>Assignee</th>
+          <th>Status</th>
+          <th>Due</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (t of tasks(); track t.id) {
+          <tr [routerLink]="['/tasks', t.id]" class="task-table__row">
+            <td class="task-table__title">{{ t.title }}</td>
+            <td>{{ t.projectName ?? '—' }}</td>
+            <td>{{ t.assignedUserName ?? 'Unassigned' }}</td>
+            <td><app-status-badge [status]="t.status" /></td>
+            <td>{{ t.dueDate ? (t.dueDate | date: 'MMM d, y') : '—' }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+
+    <ul class="task-cards">
+      @for (t of tasks(); track t.id) {
+        <li class="task-card" [routerLink]="['/tasks', t.id]">
+          <div class="task-card__top">
+            <span class="task-card__title">{{ t.title }}</span>
+            <app-status-badge [status]="t.status" />
+          </div>
+          <div class="task-card__meta">
+            <span>{{ t.projectName ?? '—' }}</span>
+            <span>{{ t.assignedUserName ?? 'Unassigned' }}</span>
+            <span>{{ t.dueDate ? (t.dueDate | date: 'MMM d') : '—' }}</span>
+          </div>
+        </li>
+      }
+    </ul>
+  }
+</section>

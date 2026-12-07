@@ -1,0 +1,66 @@
+<div class="dashboard">
+  <div class="dashboard__welcome">
+    <span class="dashboard__eyebrow">WORKSPACE OVERVIEW</span>
+    <h1>Welcome back{{ currentUser()?.name ? ', ' + currentUser()!.name : '' }}</h1>
+    <p>
+      {{ isAdmin()
+        ? "Here's what's happening across all projects today."
+        : "Here's what's happening with your tasks today." }}
+    </p>
+  </div>
+
+  @if (error()) {
+    <app-error-state [message]="error()!" (retry)="loadDashboard()" />
+  } @else {
+    <app-dashboard-filters
+      [projects]="projectsList()"
+      [users]="usersList()"
+      [filters]="filters()"
+      [showUserFilter]="isAdmin()"
+      (filtersChange)="filters.set($event)" />
+
+    <app-dashboard-stats
+      [stats]="stats()"
+      [projectCount]="projectsList().length"
+      [personalScope]="!isAdmin()"
+      [loading]="loading()" />
+
+    <div class="dashboard__row dashboard__row--split">
+      <app-task-status-chart
+        [stats]="stats()"
+        [loading]="loading()"
+        [heading]="isAdmin() ? 'Task Status' : 'My Task Status'"
+        [emptyTitle]="isAdmin() ? 'No tasks yet' : 'No tasks assigned'"
+        [emptySubtitle]="isAdmin() ? 'Create a task to see the status breakdown.' : 'Tasks assigned to you will appear here.'" />
+      <app-project-overview
+        [projects]="projectProgress()"
+        [loading]="loading()"
+        [heading]="isAdmin() ? 'Project Overview' : 'My Projects'"
+        [caption]="isAdmin() ? '' : 'Progress reflects all tasks in each project, not only yours.'"
+        [emptyTitle]="isAdmin() ? 'No projects yet' : 'No projects assigned'"
+        [emptySubtitle]="isAdmin() ? 'Create your first project to get started.' : 'Projects appear here once tasks are assigned to you.'"
+        [emptyActionLabel]="isAdmin() ? 'Create Project' : ''" />
+    </div>
+
+    <div class="dashboard__row">
+      <app-recent-tasks
+        [tasks]="recentTasks()"
+        [loading]="loading()"
+        [heading]="isAdmin() ? 'Recent Tasks' : 'My Recent Tasks'" />
+    </div>
+
+    <div class="dashboard__row dashboard__row--split">
+      <app-overdue-tasks
+        [tasks]="overdueTasks()"
+        [loading]="loading()"
+        [heading]="isAdmin() ? 'Overdue Tasks' : 'My Overdue Tasks'" />
+      <app-upcoming-deadlines
+        [tasks]="upcomingDeadlines()"
+        [loading]="loading()"
+        [heading]="isAdmin() ? 'Upcoming Deadlines' : 'My Upcoming Deadlines'" />
+    </div>
+
+@if (isAdmin()) { <div class="dashboard__row"><app-recent-activity [activities]="auditEntries()" [loading]="loading()" /></div> }
+  }
+</div>
+

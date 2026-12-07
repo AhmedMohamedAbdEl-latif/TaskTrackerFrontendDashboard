@@ -1,0 +1,28 @@
+<section class="panel">
+  <h2 class="panel__title">{{ heading() }}</h2>
+
+  @if (loading()) {
+    <app-skeleton variant="list" [count]="4" />
+  } @else if (tasks().length === 0) {
+    <app-empty-state title="Nothing due soon" subtitle="No upcoming deadlines on open tasks." />
+  } @else {
+    <ul class="deadline-list">
+      @for (t of tasks(); track t.id) {
+        <li [routerLink]="['/tasks', t.id]" class="deadline-item">
+          <div class="deadline-item__main">
+            <span class="deadline-item__title">{{ t.title }}</span>
+            <span class="deadline-item__meta">
+              {{ t.projectName ?? '—' }} · {{ t.assignedUserName ?? 'Unassigned' }}
+            </span>
+          </div>
+          <div class="deadline-item__side">
+            <app-status-badge [status]="t.status" />
+            <span class="deadline-item__due">
+              {{ t.dueDate | date: 'MMM d' }} · {{ dueLabel(t.dueDate) }}
+            </span>
+          </div>
+        </li>
+      }
+    </ul>
+  }
+</section>

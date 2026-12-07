@@ -1,0 +1,22 @@
+<div class="filter-bar">
+  <select class="filter-bar__select" [value]="filters().projectId ?? ''" (change)="onProjectChange($any($event.target).value)" aria-label="Filter by project">
+    <option value="">All Projects</option>
+    @for (p of projects(); track p.id) { <option [value]="p.id">{{ p.name }}</option> }
+  </select>
+
+  @if (showUserFilter()) {
+    <select class="filter-bar__select" [value]="filters().userId ?? ''" (change)="onUserChange($any($event.target).value)" aria-label="Filter by user">
+      <option value="">All Users</option>
+      @for (u of users(); track u.id) { <option [value]="u.id">{{ u.name }}</option> }
+    </select>
+  }
+
+  <select class="filter-bar__select" [value]="filters().status ?? ''" (change)="onStatusChange($any($event.target).value)" aria-label="Filter by status">
+    <option value="">All Statuses</option>
+    @for (s of statuses; track s) { <option [value]="s">{{ s }}</option> }
+  </select>
+
+  @if (filters().projectId || filters().userId || filters().status) {
+    <button type="button" class="filter-bar__clear" (click)="clear()">Clear</button>
+  }
+</div>

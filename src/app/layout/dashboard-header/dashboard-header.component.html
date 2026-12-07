@@ -1,0 +1,35 @@
+<header class="topbar">
+  <div class="topbar__left">
+    <button type="button" class="topbar__icon-btn" (click)="toggleSidebar.emit()" aria-label="Toggle menu">
+      <lucide-angular [img]="menuIcon" [size]="20" />
+    </button>
+    <h1 class="topbar__title">{{ pageTitle() }}</h1>
+  </div>
+
+  <div class="topbar__right">
+    <button type="button" class="topbar__icon-btn" aria-label="Notifications">
+      <lucide-angular [img]="bellIcon" [size]="19" />
+      <span class="topbar__dot" aria-hidden="true"></span>
+    </button>
+
+    <div class="topbar__profile">
+      <button type="button" class="topbar__profile-btn" (click)="toggleProfileMenu()" aria-haspopup="menu" [attr.aria-expanded]="profileMenuOpen()">
+        @if (currentUser(); as user) {
+          <div class="topbar__avatar" aria-hidden="true">{{ initials(user.name ?? user.email ?? 'U') }}</div>
+          <span class="topbar__profile-text">
+            <span class="topbar__name">{{ user.name ?? user.email ?? 'User' }}</span>
+            <span class="topbar__role">{{ user.role ?? 'Project Member' }}</span>
+          </span>
+        }
+        <lucide-angular [img]="chevronIcon" [size]="14" />
+      </button>
+
+      @if (profileMenuOpen()) {
+        <div class="topbar__menu" role="menu">
+          <button type="button" role="menuitem" (click)="goToSettings()">Settings</button>
+          <button type="button" role="menuitem" (click)="logout()">Sign out</button>
+        </div>
+      }
+    </div>
+  </div>
+</header>

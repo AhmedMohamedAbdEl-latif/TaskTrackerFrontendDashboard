@@ -1,0 +1,99 @@
+@if (task(); as t) {
+  <div class="task-header">
+    <div>
+      <a routerLink="/tasks" class="back-link">&larr; Back to Tasks</a>
+      <h1>{{ t.title }}</h1>
+      <div class="task-header__meta">
+        <app-status-badge [status]="t.status" />
+        <span>Project: {{ t.projectName ?? '—' }}</span>
+        <span>Assigned to: {{ t.assignedUserName ?? 'Unassigned' }}</span>
+        <span>Due: {{ t.dueDate ? (t.dueDate | date: 'MMM d, y') : '—' }}</span>
+      </div>
+    </div>
+    <div class="task-header__actions">
+      @if (canEditTask()) {
+        <a [routerLink]="['/tasks', t.id, 'edit']" class="btn btn--secondary">Edit</a>
+      }
+      @if (canDeleteTask()) {
+        <button type="button" class="btn btn--danger task-delete-action task-tooltip" [attr.data-tooltip]="deleting() ? 'Deleting task' : 'Delete task'" (click)="deleteTask()" [disabled]="deleting()">
+          {{ deleting() ? 'Deleting...' : 'Delete' }}
+        </button>
+      }
+      @if (canChangeStatus() || canCancel() || canReopen()) {
+        <div class="task-status-actions" role="group" aria-label="Task status actions">
+          @if (nextStatus(); as next) { @if (canChangeStatus()) {
+            <button type="button" class="task-icon-action task-icon-action--primary task-tooltip" [disabled]="changingStatus()" (click)="advanceStatus()" [attr.aria-label]="'Move task to ' + next" [attr.data-tooltip]="'Move to ' + next">
+              <lucide-angular [img]="actionIcons.ArrowRight" [size]="16" />
+            </button>
+          } }
+          @if (canCancel()) {
+            <button type="button" class="task-icon-action task-icon-action--danger task-tooltip" [disabled]="changingStatus()" (click)="cancelTask()" aria-label="Cancel task" data-tooltip="Cancel task">
+              <lucide-angular [img]="actionIcons.Ban" [size]="16" />
+            </button>
+          }
+          @if (canReopen()) {
+            <button type="button" class="task-icon-action task-icon-action--secondary task-tooltip" [disabled]="changingStatus()" (click)="reopenTask()" aria-label="Reopen task as To Do" data-tooltip="Reopen as To Do">
+              <lucide-angular [img]="actionIcons.Undo2" [size]="16" />
+            </button>
+          }
+        </div>
+      }
+    </div>
+  </div>
+
+  @if (t.description) {
+    <section class="panel">
+      <h2 class="panel__title">Description</h2>
+      <p class="task-description">{{ t.description }}</p>
+    </section>
+  }
+
+  <section class="panel">
+    <h2 class="panel__title">Comments</h2>
+
+    @if (comments().length === 0) {
+      <app-empty-state title="No comments yet" subtitle="Be the first to add one." />
+    } @else {
+      <ul class="comment-list">
+        @for (c of comments(); track c.id) {
+          <li class="comment-item">
+            <div class="comment-item__top">
+              <span class="comment-item__author">{{ c.userName ?? 'User #' + c.userId }}</span>
+              @if (c.createdAt) { <span class="comment-item__time">{{ c.createdAt | date: 'short' }}</span> }
+            </div>
+            @if (editingCommentId() === c.id) {
+              <textarea [value]="editingCommentContent()" (input)="editingCommentContent.set($any($event.target).value)" rows="2"></textarea>
+            } @else { <p class="comment-item__content">{{ c.content }}</p> }
+            @if (canEditComment(c) || canDeleteComment(c)) {
+              <div class="comment-item__actions">
+                @if (editingCommentId() === c.id) {
+                  <button type="button" class="btn btn--primary" [disabled]="savingComment()" (click)="saveComment(c)">Save comment</button>
+                  <button type="button" class="btn btn--secondary" (click)="cancelEditComment()">Cancel</button>
+                } @else if (canEditComment(c)) {
+                  <button type="button" class="btn btn--secondary" (click)="beginEditComment(c)">Edit</button>
+                }
+                @if (canDeleteComment(c)) { <button type="button" class="btn btn--danger" (click)="deleteComment(c)">Delete</button> }
+              </div>
+            }
+          </li>
+        }
+      </ul>
+    }
+
+    @if (canComment()) { <form class="comment-form" (ngSubmit)="addComment()">
+      <textarea
+        [(ngModel)]="newComment"
+        name="newComment"
+        rows="2"
+        placeholder="Write a comment..."
+        aria-label="Write a comment"></textarea>
+      <button type="submit" class="btn btn--primary" [disabled]="posting() || !newComment().trim()">
+        {{ posting() ? 'Posting...' : 'Post Comment' }}
+      </button>
+    </form> }
+  </section>
+} @else if (error()) {
+  <app-error-state [message]="error()!" (retry)="load()" />
+} @else if (loading()) {
+  <app-skeleton variant="list" [count]="4" />
+}

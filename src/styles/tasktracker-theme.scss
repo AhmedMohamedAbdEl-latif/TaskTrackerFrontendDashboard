@@ -1,0 +1,115 @@
+/* Light, colorful TaskTracker theme inspired by the supplied dashboard reference. */
+:root {
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --surface-hover: #f7f3ff;
+  --surface-muted: #f2eff9;
+  --border: #e8e8f0;
+  --text-primary: #252536;
+  --text-secondary: #66677b;
+  --text-tertiary: #9697aa;
+  --color-primary: #7436d2;
+  --color-primary-hover: #6126bd;
+  --color-accent: #12c7a0;
+  --status-todo: #7136d0;
+  --color-warning: #f29355;
+  --color-success: #13b88c;
+  --color-danger: #e94d7a;
+  --color-info: #43b9d2;
+  --shadow-sm: 0 2px 8px rgba(37, 37, 54, 0.045);
+  --shadow-md: 0 8px 24px rgba(37, 37, 54, 0.09);
+}
+* { box-sizing: border-box; }
+html { min-width: 320px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  font-family: 'DM Sans', 'Segoe UI', Arial, sans-serif;
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3, h4 { color: var(--text-primary); letter-spacing: -0.025em; }
+lucide-angular { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; vertical-align: middle; color: currentColor; }
+lucide-angular svg { display: block; stroke-width: 1.9; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 38px; padding: 8px 14px; border-radius: 9px; border: 1px solid transparent;
+  font-family: inherit; font-size: 13px; font-weight: 600; line-height: 1.2;
+  text-align: center; text-decoration: none; white-space: nowrap; vertical-align: middle;
+  cursor: pointer; transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, opacity 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+}
+.btn:focus-visible { outline: 2px solid color-mix(in srgb, var(--color-primary) 55%, transparent); outline-offset: 2px; }
+.btn--primary { background: linear-gradient(135deg, #783bdb, #652bc7); color: #fff; box-shadow: 0 3px 8px rgba(116, 54, 210, 0.13); }
+.btn--primary:hover:not(:disabled) { background: linear-gradient(135deg, #6e2fcf, #5920b5); box-shadow: 0 5px 12px rgba(116, 54, 210, 0.22); transform: translateY(-1px); }
+.btn--secondary { background: var(--surface-muted); color: var(--text-primary); }
+.btn--secondary:hover:not(:disabled) { background: var(--surface-hover); border-color: color-mix(in srgb, var(--color-primary) 18%, var(--border)); box-shadow: var(--shadow-sm); transform: translateY(-1px); }
+.btn--danger { background: color-mix(in srgb, var(--color-danger) 10%, var(--surface)); color: var(--color-danger); }
+.btn--danger:hover:not(:disabled) { background: color-mix(in srgb, var(--color-danger) 16%, var(--surface)); border-color: color-mix(in srgb, var(--color-danger) 32%, var(--border)); box-shadow: 0 3px 8px color-mix(in srgb, var(--color-danger) 12%, transparent); transform: translateY(-1px); }
+.btn:active:not(:disabled) { transform: translateY(0); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.task-tooltip { position: relative; }
+.task-tooltip::after {
+  position: absolute; z-index: 20; left: 50%; bottom: calc(100% + 8px);
+  padding: 6px 9px; border: 1px solid rgba(255,255,255,.08); border-radius: 7px;
+  background: var(--text-primary); box-shadow: 0 4px 12px rgba(16,24,40,.18); color: #fff;
+  content: attr(data-tooltip); font-size: 11px; font-weight: 500; line-height: 1.3;
+  white-space: nowrap; pointer-events: none; opacity: 0; visibility: hidden;
+  transform: translate(-50%, 3px); transition: opacity 120ms ease, transform 120ms ease, visibility 120ms ease;
+}
+.task-tooltip::before {
+  position: absolute; z-index: 20; left: 50%; bottom: calc(100% + 3px); width: 7px; height: 7px;
+  background: var(--text-primary); content: ''; pointer-events: none; opacity: 0; visibility: hidden;
+  transform: translate(-50%, 3px) rotate(45deg); transition: opacity 120ms ease, transform 120ms ease, visibility 120ms ease;
+}
+.task-tooltip:hover::after, .task-tooltip:focus-visible::after { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.task-tooltip:hover::before, .task-tooltip:focus-visible::before { opacity: 1; visibility: visible; transform: translate(-50%, 0) rotate(45deg); }
+.panel { background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-sm); border-radius: 12px; padding: 20px; margin: 0 0 16px; }
+.panel__title { font-size: 15px; font-weight: 700; margin: 0 0 14px; color: var(--text-primary); }
+.field { display: flex; flex-direction: column; gap: 6px; margin: 0 0 14px; }
+.field label { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+.field input, .field select, .field textarea, .member-actions select {
+  padding: 9px 12px; border-radius: 9px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text-primary); font: inherit; font-size: 13px;
+}
+.field input:focus, .field select:focus, .field textarea:focus, .member-actions select:focus {
+  outline: 2px solid color-mix(in srgb, var(--color-primary) 20%, transparent);
+  border-color: color-mix(in srgb, var(--color-primary) 55%, var(--border));
+}
+.role-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0; border-top: 1px solid var(--border); }
+.role-row > :first-child { min-width: 0; flex: 1; }
+.role-row__actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; flex-shrink: 0; }
+.role-row p { margin: 5px 0 0; color: var(--text-tertiary); font-size: 12px; }
+.role-row small { max-width: 260px; overflow-wrap: anywhere; color: var(--text-tertiary); }
+.permission-list { margin-bottom: 18px; }
+.role-form__actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+.toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.toggle-row small { display: block; color: var(--text-tertiary); margin-top: 4px; }
+.field-row { display: flex; align-items: end; gap: 12px; flex-wrap: wrap; }
+.field-row > .field { margin-bottom: 0; }
+.member-actions { display: flex; gap: 8px; align-items: center; }
+.role-row pre { white-space: pre-wrap; }
+.project-card__actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; }
+@media (max-width: 640px) {
+  .role-row { align-items: flex-start; flex-wrap: wrap; }
+  .role-row__actions { justify-content: flex-start; }
+  .member-actions { flex-wrap: wrap; }
+}
+.project-card__name { color: var(--text-primary); }
+
+/* Quiet, consistent hover feedback for the compact task actions. */
+.app-shell .app-shell__content .task-icon-action--primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--color-primary) 8%, #fff);
+  border-color: color-mix(in srgb, var(--color-primary) 24%, var(--border));
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--color-primary) 9%, transparent);
+}
+.app-shell .app-shell__content .task-icon-action--danger:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--color-danger) 9%, #fff);
+  border-color: color-mix(in srgb, var(--color-danger) 24%, var(--border));
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--color-danger) 8%, transparent);
+}
+.app-shell .app-shell__content .task-icon-action--secondary:hover:not(:disabled) {
+  background: var(--surface-hover);
+  border-color: color-mix(in srgb, var(--color-primary) 16%, var(--border));
+  box-shadow: 0 2px 6px rgba(76, 48, 120, 0.055);
+}

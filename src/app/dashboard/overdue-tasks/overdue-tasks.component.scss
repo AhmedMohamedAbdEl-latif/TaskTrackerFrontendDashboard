@@ -1,0 +1,42 @@
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  border-radius: 14px;
+  padding: 20px;
+  height: 100%;
+}
+
+.panel--danger { border-left: 3px solid var(--color-danger); }
+.panel__title { font-size: 15px; font-weight: 700; color: var(--text-primary); margin: 0 0 14px; }
+
+.overdue-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+
+.overdue-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--color-danger) 6%, transparent);
+  cursor: pointer;
+
+  &:hover { background: color-mix(in srgb, var(--color-danger) 10%, transparent); }
+}
+
+.overdue-item__main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.overdue-item__title { font-weight: 600; font-size: 13px; color: var(--text-primary); }
+.overdue-item__project, .overdue-item__assignee { font-size: 12px; color: var(--text-tertiary); }
+
+.overdue-item__side { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
+.overdue-item__due { font-size: 11px; color: var(--color-danger); font-weight: 600; white-space: nowrap; }
+
+.overdue-item {
+  transition: background-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+}
+.overdue-item:hover {
+  background: color-mix(in srgb, var(--color-danger) 8%, #fff);
+  box-shadow: 0 3px 10px color-mix(in srgb, var(--color-danger) 8%, transparent);
+  transform: translateY(-1px);
+}
+

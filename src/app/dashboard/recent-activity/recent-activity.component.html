@@ -1,0 +1,24 @@
+<section class="panel">
+  <h2 class="panel__title">Recent Activity</h2>
+  <p class="panel__note">Latest recorded audit events.</p>
+
+  @if (loading()) {
+    <app-skeleton variant="list" [count]="4" />
+  } @else if (activities().length === 0) {
+    <app-empty-state title="No recent activity" />
+  } @else {
+    <ul class="activity-list">
+      @for (a of activities(); track a.id) {
+        <li class="activity-item">
+          <span class="activity-item__icon">
+            <lucide-angular [img]="iconFor(a.action)" [size]="15" />
+          </span>
+          <span class="activity-item__text">
+            <strong>{{ a.action }}</strong> · {{ a.entityType }} #{{ a.entityId }} · actor {{ a.actorUserId ?? 'system' }}
+          </span>
+          <span class="activity-item__time">{{ a.createdAtUtc | date: 'short' }}</span>
+        </li>
+      }
+    </ul>
+  }
+</section>

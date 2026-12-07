@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Angular generated output and cache
+dist/
+.angular/
+out-tsc/
+coverage/
+
+# Local-only environment overrides and secrets
+.env
+.env.*
+!.env.example
+
+# Local editor and operating system files
+*.local
+.DS_Store
+Thumbs.db

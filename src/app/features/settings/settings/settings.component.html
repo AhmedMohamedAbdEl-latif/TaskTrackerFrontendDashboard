@@ -1,0 +1,139 @@
+<app-page-header title="Settings" subtitle="Manage your profile and preferences."></app-page-header>
+
+<section class="panel">
+  <h2 class="panel__title">Profile</h2>
+
+  @if (currentUser(); as user) {
+    <div class="profile-row">
+      <div class="profile-avatar">{{ initials(user.name ?? user.email ?? 'U') }}</div>
+      <div>
+        <div class="profile-name">{{ user.name ?? user.email ?? 'User' }}</div>
+        <div class="profile-role">{{ user.role ?? 'Project Member' }}</div>
+      </div>
+    </div>
+  }
+
+  @if (currentUser()) {
+    @if (profileError()) {
+      <div class="profile-error" role="alert">{{ profileError() }}</div>
+    }
+
+    @if (!profileLoading()) {
+      <form class="profile-form" [formGroup]="profileForm" (ngSubmit)="saveProfile()">
+        <div class="field">
+          <label for="name">Full Name</label>
+          <input id="name" type="text" formControlName="name" />
+          @if (profileForm.controls.name.invalid && profileForm.controls.name.touched) {
+            <span class="field__error">Name is required.</span>
+          }
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" type="email" formControlName="email" />
+          @if (profileForm.controls.email.invalid && profileForm.controls.email.touched) {
+            <span class="field__error">Enter a valid email address.</span>
+          }
+        </div>
+
+        <div class="profile-form__actions">
+          <button type="submit" class="btn btn--primary" [disabled]="profileSaving()">
+            {{ profileSaving() ? 'Saving...' : 'Save Changes' }}
+          </button>
+          @if (profileSaved()) { <span class="profile-form__saved">Saved.</span> }
+        </div>
+
+        <p class="panel__hint">
+          Changes are saved immediately. Your updated profile appears in the app right away.
+        </p>
+      </form>
+    }
+  } @else {
+    <p class="panel__hint">Sign in again if your profile does not refresh immediately.</p>
+  }
+</section>
+
+<section class="panel">
+  <h2 class="panel__title">Notifications</h2>
+  <p class="panel__hint panel__hint--top">
+    UI-only for now — there's no notification preferences API yet, so these aren't saved between sessions.
+  </p>
+
+  <div class="toggle-row">
+    <div>
+      <span class="toggle-row__label">Email notifications</span>
+      <span class="toggle-row__hint">Get an email when a task is assigned to you.</span>
+    </div>
+    <button
+      type="button"
+      class="switch"
+      [class.switch--on]="emailNotifications()"
+      role="switch"
+      [attr.aria-checked]="emailNotifications()"
+      (click)="emailNotifications.set(!emailNotifications())">
+      <span class="switch__thumb"></span>
+    </button>
+  </div>
+
+  <div class="toggle-row">
+    <div>
+      <span class="toggle-row__label">Overdue reminders</span>
+      <span class="toggle-row__hint">Remind me about tasks that are overdue.</span>
+    </div>
+    <button
+      type="button"
+      class="switch"
+      [class.switch--on]="overdueReminders()"
+      role="switch"
+      [attr.aria-checked]="overdueReminders()"
+      (click)="overdueReminders.set(!overdueReminders())">
+      <span class="switch__thumb"></span>
+    </button>
+  </div>
+
+  <div class="toggle-row">
+    <div>
+      <span class="toggle-row__label">Weekly digest</span>
+      <span class="toggle-row__hint">A summary of activity across all your projects.</span>
+    </div>
+    <button
+      type="button"
+      class="switch"
+      [class.switch--on]="weeklyDigest()"
+      role="switch"
+      [attr.aria-checked]="weeklyDigest()"
+      (click)="weeklyDigest.set(!weeklyDigest())">
+      <span class="switch__thumb"></span>
+    </button>
+  </div>
+</section>
+
+<section class="panel">
+  <h2 class="panel__title">Security</h2>
+  <p class="panel__hint">Use an authenticator app as a second sign-in factor. Save your recovery codes somewhere safe.</p>
+  @if (twoFactorError()) { <div class="profile-error" role="alert">{{ twoFactorError() }}</div> }
+  @if (recoveryCodes().length) {
+    <div class="profile-error"><strong>Save these recovery codes now. Each code works once.</strong><pre>{{ recoveryCodes().join('\n') }}</pre></div>
+  }
+  @if (twoFactorEnabled()) {
+    <p>Two-factor authentication is enabled.</p>
+    <div class="field"><label for="disableCode">Authenticator or recovery code</label><input id="disableCode" [value]="verificationCode()" (input)="verificationCode.set($any($event.target).value)" /></div>
+    <button type="button" class="btn btn--danger" [disabled]="twoFactorBusy() || !verificationCode()" (click)="disableTwoFactor()">Disable 2FA</button>
+  } @else {
+    @if (twoFactorSetup(); as setup) {
+    <p>Add this key to your authenticator app: <code>{{ setup.sharedKey }}</code></p>
+    <p class="panel__hint">Authenticator URI: <code>{{ setup.authenticatorUri }}</code></p>
+    <div class="field"><label for="enableCode">6-digit authenticator code</label><input id="enableCode" [value]="verificationCode()" (input)="verificationCode.set($any($event.target).value)" inputmode="numeric" autocomplete="one-time-code" /></div>
+    <button type="button" class="btn btn--primary" [disabled]="twoFactorBusy() || !verificationCode()" (click)="enableTwoFactor()">Verify and enable</button>
+    } @else {
+    <div class="field"><label for="setupPassword">Confirm your password</label><input id="setupPassword" type="password" [value]="setupPassword()" (input)="setupPassword.set($any($event.target).value)" autocomplete="current-password" /></div>
+    <button type="button" class="btn btn--primary" [disabled]="twoFactorBusy() || !setupPassword()" (click)="beginTwoFactorSetup()">Set up 2FA</button>
+    }
+  }
+  <p class="panel__hint">Forgot your password? <a routerLink="/forgot-password">Start a password reset</a>.</p>
+</section>
+
+<section class="panel">
+  <h2 class="panel__title">Appearance</h2>
+  <p class="panel__hint">TaskTracker uses a single light theme.</p>
+</section>

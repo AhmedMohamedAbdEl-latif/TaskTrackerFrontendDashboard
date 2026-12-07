@@ -1,0 +1,20 @@
+@if (loading()) {
+  <app-skeleton variant="card" [count]="1" />
+} @else {
+  <button
+    type="button"
+    class="stat-card stat-card--{{ tone() }}"
+    [class.stat-card--clickable]="!!route()"
+    (click)="onClick()"
+    [disabled]="!route()">
+    <div class="stat-card__icon">
+      @if (icon()) { <lucide-angular [img]="icon()!" [size]="20" /> }
+    </div>
+    <div class="stat-card__body">
+      <span class="stat-card__title">{{ title() }}</span>
+      <span class="stat-card__value">{{ value() ?? 0 }}</span>
+      @if (subtitle()) { <span class="stat-card__subtitle">{{ subtitle() }}</span> }
+      @if (trend()) { <span class="stat-card__trend">{{ trend() }}</span> }
+    </div>
+  </button>
+}

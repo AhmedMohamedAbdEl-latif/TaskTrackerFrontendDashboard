@@ -1,0 +1,49 @@
+import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import { FormsModule } from '@angular/forms';
+import { forkJoin, of, switchMap } from 'rxjs';
+import { ProjectService } from '../../../core/services/project.service';
+import { ProjectParticipant } from '../../../core/models/project-participant.model';
+import { AccessRole } from '../../../core/models/access-role.model';
+import { User } from '../../../core/models';
+import { ApiErrorHandlerService } from '../../../core/services/api-error-handler.service';
+import { PageHeaderComponent } from '../../../shared/page-header/page-header.component';
+import { AuthService } from '../../../core/auth/auth.service';
+
+@Component({ selector: 'app-project-members', standalone: true, imports: [RouterLink, FormsModule, PageHeaderComponent], changeDetection: ChangeDetectionStrategy.OnPush, template: `
+<app-page-header title="Project members" subtitle="Manage membership and project roles."><a actions [routerLink]="['/projects', projectId]" class="btn btn--secondary">Back to project</a></app-page-header>
+@if (error()) { <div class="panel" role="alert">{{ error() }}</div> }
+@if (canManageMembers()) { <section class="panel"><h2 class="panel__title">Add member</h2>
+  @if (availableUsers().length) { <div class="field"><label for="user">Available user</label><select id="user" [(ngModel)]="selectedUserId"><option [ngValue]="null">Select user</option>@for (user of availableUsers(); track user.id) { <option [ngValue]="user.id">{{ user.name }} ({{ user.email }})</option> }</select></div>
+    @if (canAssignRoles() && roles().length) { <div class="field"><label for="role">Role</label><select id="role" [(ngModel)]="selectedRoleId"><option [ngValue]="null">Default Member role</option>@for (role of roles(); track role.id) { <option [ngValue]="role.id">{{ role.name }}</option> }</select></div> }
+    <button class="btn btn--primary" [disabled]="busy() || !selectedUserId" (click)="addMember()">Add to project</button>
+  } @else { <p>No eligible active users are currently available to join this project.</p> }
+</section> }
+<section class="panel"><h2 class="panel__title">Members</h2>
+  @for (member of members(); track member.userId) { <article class="role-row"><div><strong>{{ member.name }}</strong><p>{{ member.email }} · {{ member.isOwner ? 'Project Owner' : (member.roleName ?? 'Member') }}</p></div><div class="member-actions">
+    @if (!member.isOwner && canAssignRoles() && roles().length) { <select [ngModel]="member.roleId" (ngModelChange)="assignRole(member.userId, $event)">@for (role of roles(); track role.id) { <option [ngValue]="role.id">{{ role.name }}</option> }</select> }
+    @if (!member.isOwner && canTransferOwnership()) { <button class="btn btn--secondary" [disabled]="busy()" (click)="transfer(member)">Make owner</button> }
+    @if (!member.isOwner && canManageMembers()) { <button class="btn btn--danger" [disabled]="busy()" (click)="remove(member)">Remove</button> }
+  </div></article> } @empty { <p>No project members found.</p> }
+</section>` })
+export class ProjectMembersComponent implements OnInit {
+  private route = inject(ActivatedRoute); private api = inject(ProjectService); private errors = inject(ApiErrorHandlerService); private auth = inject(AuthService);
+  projectId = Number(this.route.snapshot.paramMap.get('id')); members = signal<ProjectParticipant[]>([]); roles = signal<AccessRole[]>([]); availableUsers = signal<User[]>([]); permissions = signal<Set<string>>(new Set());
+  projectOwnerId = signal<number | null>(null);
+  selectedUserId: number | null = null; selectedRoleId: number | null = null; busy = signal(false); error = signal<string | null>(null);
+  private canManageProject = () => this.auth.isAdmin() || this.projectOwnerId() === Number(this.auth.currentUser()?.userId);
+  canManageMembers = () => this.canManageProject() && this.permissions().has('Members.Manage'); canAssignRoles = () => this.canManageProject() && this.permissions().has('Members.AssignRole'); canTransferOwnership = () => this.canManageProject() && this.permissions().has('Projects.TransferOwnership');
+  ngOnInit(): void { this.load(); }
+  load(): void {
+    this.error.set(null);
+    this.api.getMyPermissions(this.projectId).pipe(switchMap(access => {
+      this.projectOwnerId.set(access.ownerId); this.permissions.set(new Set(access.permissionKeys));
+      const ownerCanManage = this.canManageProject();
+      return forkJoin({ members: this.api.getMembers(this.projectId), users: access.permissionKeys.includes('Members.Manage') && ownerCanManage ? this.api.getAvailableMembers(this.projectId) : of([] as User[]), roles: access.permissionKeys.includes('Members.AssignRole') && ownerCanManage ? this.api.getAssignableRoles(this.projectId) : of([] as AccessRole[]) });
+    })).subscribe({ next: x => { this.members.set(x.members); this.availableUsers.set(x.users); this.roles.set(x.roles); }, error: e => this.error.set(this.errors.toFriendlyError(e).message) });
+  }
+  addMember(): void { if (!this.selectedUserId) return; this.busy.set(true); this.api.addMember(this.projectId, this.selectedUserId, this.selectedRoleId ?? undefined).subscribe({ next: () => { this.selectedUserId = null; this.selectedRoleId = null; this.busy.set(false); this.load(); }, error: e => { this.error.set(this.errors.toFriendlyError(e).message); this.busy.set(false); } }); }
+  remove(member: ProjectParticipant): void { if (!confirm(`Remove ${member.name} from this project? Reassign or cancel their open tasks first.`)) return; this.busy.set(true); this.api.removeMember(this.projectId, member.userId).subscribe({ next: () => { this.busy.set(false); this.load(); }, error: e => { this.error.set(this.errors.toFriendlyError(e).message); this.busy.set(false); } }); }
+  assignRole(userId: number, roleId: number): void { this.busy.set(true); this.api.assignMemberRole(this.projectId, userId, roleId).subscribe({ next: () => { this.busy.set(false); this.load(); }, error: e => { this.error.set(this.errors.toFriendlyError(e).message); this.busy.set(false); this.load(); } }); }
+  transfer(member: ProjectParticipant): void { if (!confirm(`Transfer project ownership to ${member.name}?`)) return; this.busy.set(true); this.api.transferOwnership(this.projectId, member.userId).subscribe({ next: () => { this.busy.set(false); this.load(); }, error: e => { this.error.set(this.errors.toFriendlyError(e).message); this.busy.set(false); } }); }
+}

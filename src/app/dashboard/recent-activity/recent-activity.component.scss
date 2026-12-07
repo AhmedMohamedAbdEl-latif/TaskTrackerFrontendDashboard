@@ -1,0 +1,30 @@
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  border-radius: 14px;
+  padding: 20px;
+  height: 100%;
+}
+
+.panel__title { font-size: 15px; font-weight: 700; color: var(--text-primary); margin: 0; }
+.panel__note { font-size: 11px; color: var(--text-tertiary); margin: 2px 0 14px; }
+
+.activity-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+
+.activity-item { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; }
+
+.activity-item__icon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--surface-muted);
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.activity-item__text { color: var(--text-secondary); flex: 1; }
+.activity-item__text strong { color: var(--text-primary); }
+.activity-item__time { font-size: 11px; color: var(--text-tertiary); white-space: nowrap; }

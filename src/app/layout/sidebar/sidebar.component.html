@@ -1,0 +1,51 @@
+<aside class="sidebar" [class.sidebar--collapsed]="collapsed()" [class.sidebar--open]="mobileOpen()">
+  <div class="sidebar__top">
+    <div class="sidebar__brand">
+      <span class="sidebar__brand-mark">TT</span>
+      @if (!collapsed()) { <span class="sidebar__brand-name">TaskTracker</span> }
+    </div>
+    <button type="button" class="sidebar__close" (click)="closeMobile.emit()" aria-label="Close menu">
+      <lucide-angular [img]="closeIcon" [size]="18" />
+    </button>
+  </div>
+
+  <nav class="sidebar__nav" aria-label="Main navigation">
+    @for (item of navItems(); track item.route) {
+      <a
+        [routerLink]="item.route"
+        routerLinkActive="sidebar__link--active"
+        class="sidebar__link"
+        [attr.title]="collapsed() ? item.label : null"
+        (click)="closeMobile.emit()">
+        <lucide-angular [img]="item.icon" [size]="18" />
+        @if (!collapsed()) { <span>{{ item.label }}</span> }
+      </a>
+    }
+
+    <div class="sidebar__divider"></div>
+
+    @for (item of futureItems; track item.route) {
+      <a [routerLink]="item.route" routerLinkActive="sidebar__link--active" class="sidebar__link" [attr.title]="collapsed() ? item.label : null" (click)="closeMobile.emit()">
+        <lucide-angular [img]="item.icon" [size]="18" />
+        @if (!collapsed()) { <span>{{ item.label }}</span> }
+      </a>
+    }
+  </nav>
+
+  <div class="sidebar__profile">
+    @if (currentUser(); as user) {
+      <div class="sidebar__avatar" aria-hidden="true">{{ initials(user.name ?? user.email ?? 'U') }}</div>
+      @if (!collapsed()) {
+        <div class="sidebar__profile-info">
+          <span class="sidebar__profile-name">{{ user.name ?? user.email ?? 'User' }}</span>
+          <span class="sidebar__profile-role">{{ user.role ?? 'Project Member' }}</span>
+        </div>
+      }
+    }
+  </div>
+</aside>
+
+@if (mobileOpen()) {
+  <button type="button" class="sidebar__backdrop" (click)="closeMobile.emit()" aria-label="Close menu overlay"></button>
+}
+

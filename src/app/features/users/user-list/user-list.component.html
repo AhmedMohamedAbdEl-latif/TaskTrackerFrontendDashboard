@@ -1,0 +1,40 @@
+<app-page-header title="Users" subtitle="Everyone with access to TaskTracker.">
+</app-page-header>
+
+<p class="users-note">New accounts are created through registration. SuperAdmins can edit profile details and activate or deactivate accounts here; project roles are managed separately.</p>
+
+@if (error()) {
+  <app-error-state [message]="error()!" (retry)="load()" />
+} @else {
+  <div class="toolbar">
+    <input
+      type="search"
+      class="toolbar__search"
+      placeholder="Search by name or email..."
+      [value]="searchTerm()"
+      (input)="searchTerm.set($any($event.target).value)"
+      aria-label="Search users" />
+  </div>
+
+  @if (loading()) {
+    <app-skeleton variant="list" [count]="6" />
+  } @else if (filteredUsers().length === 0) {
+    <app-empty-state title="No users found" />
+  } @else {
+    <div class="user-grid">
+      @for (u of filteredUsers(); track u.id) {
+        <div class="user-card">
+          <a [routerLink]="['/users', u.id]" class="user-card__link">
+            <div class="user-card__avatar">{{ initials(u.name) }}</div>
+            <div class="user-card__info">
+              <span class="user-card__name">{{ u.name }}</span>
+              <span class="user-card__email">{{ u.email }}</span>
+              <span class="user-card__role">{{ u.isSuperAdmin ? 'SuperAdmin' : 'User' }} · {{ u.isActive ? 'Active' : 'Inactive' }}</span>
+            </div>
+          </a>
+          <a [routerLink]="['/users', u.id, 'edit']" class="user-card__edit">Edit</a>
+        </div>
+      }
+    </div>
+  }
+}

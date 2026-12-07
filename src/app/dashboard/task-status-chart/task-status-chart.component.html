@@ -1,0 +1,44 @@
+<section class="panel">
+  <h2 class="panel__title">{{ heading() }}</h2>
+
+  @if (loading()) {
+    <app-skeleton variant="chart" />
+  } @else if (!hasData) {
+    <app-empty-state [title]="emptyTitle()" [subtitle]="emptySubtitle()" />
+  } @else {
+    <div class="status-breakdown" aria-label="Task count by status">
+      <div class="status-row">
+        <span class="status-row__dot status-row__dot--todo" aria-hidden="true"></span>
+        <div class="status-row__main">
+          <div class="status-row__label"><span>To Do</span><span>{{ percentage(stats()!.toDo) }}%</span></div>
+          <div class="status-row__track"><span class="status-row__fill status-row__fill--todo" [style.width.%]="percentage(stats()!.toDo)"></span></div>
+        </div>
+        <strong class="status-row__count">{{ stats()!.toDo }}</strong>
+      </div>
+      <div class="status-row">
+        <span class="status-row__dot status-row__dot--progress" aria-hidden="true"></span>
+        <div class="status-row__main">
+          <div class="status-row__label"><span>In Progress</span><span>{{ percentage(stats()!.inProgress) }}%</span></div>
+          <div class="status-row__track"><span class="status-row__fill status-row__fill--progress" [style.width.%]="percentage(stats()!.inProgress)"></span></div>
+        </div>
+        <strong class="status-row__count">{{ stats()!.inProgress }}</strong>
+      </div>
+      <div class="status-row">
+        <span class="status-row__dot status-row__dot--done" aria-hidden="true"></span>
+        <div class="status-row__main">
+          <div class="status-row__label"><span>Done</span><span>{{ percentage(stats()!.done) }}%</span></div>
+          <div class="status-row__track"><span class="status-row__fill status-row__fill--done" [style.width.%]="percentage(stats()!.done)"></span></div>
+        </div>
+        <strong class="status-row__count">{{ stats()!.done }}</strong>
+      </div>
+      <div class="status-row">
+        <span class="status-row__dot status-row__dot--cancelled" aria-hidden="true"></span>
+        <div class="status-row__main">
+          <div class="status-row__label"><span>Cancelled</span><span>{{ percentage(stats()!.cancelled) }}%</span></div>
+          <div class="status-row__track"><span class="status-row__fill status-row__fill--cancelled" [style.width.%]="percentage(stats()!.cancelled)"></span></div>
+        </div>
+        <strong class="status-row__count">{{ stats()!.cancelled }}</strong>
+      </div>
+    </div>
+  }
+</section>

@@ -1,0 +1,49 @@
+<div class="stats-grid">
+  <app-stat-card
+    [title]="projectsLabel()"
+    [value]="projectCount()"
+    [icon]="icons.FolderKanban"
+    tone="info"
+    route="/projects"
+    [loading]="loading()" />
+
+  <app-stat-card
+    [title]="totalTasksLabel()"
+    [value]="totalTasks()"
+    [icon]="icons.ListChecks"
+    tone="neutral"
+    route="/tasks"
+    [loading]="loading()" />
+
+  <app-stat-card
+    title="To Do"
+    [value]="stats()?.toDo ?? null"
+    [icon]="icons.ListTodo"
+    tone="todo"
+    route="/tasks"
+    [loading]="loading()" />
+
+  <app-stat-card
+    title="In Progress"
+    [value]="stats()?.inProgress ?? null"
+    [icon]="icons.Clock"
+    tone="warning"
+    route="/tasks"
+    [loading]="loading()" />
+
+  <app-stat-card
+    title="Done"
+    [value]="stats()?.done ?? null"
+    [icon]="icons.CheckCircle2"
+    tone="success"
+    route="/tasks"
+    [loading]="loading()" />
+
+  <app-stat-card
+    title="Overdue"
+    [value]="stats()?.overDue ?? null"
+    [icon]="icons.AlertTriangle"
+    tone="danger"
+    route="/tasks"
+    [loading]="loading()" />
+</div>

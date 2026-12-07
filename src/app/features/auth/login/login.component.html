@@ -1,0 +1,52 @@
+<div class="auth-shell">
+  <div class="auth-card">
+    <div class="auth-card__brand">
+      <span class="auth-card__brand-mark">TT</span>
+      <span>TaskTracker</span>
+    </div>
+
+    <h1 class="auth-card__title">Welcome back</h1>
+    <p class="auth-card__subtitle">Sign in to continue to your dashboard.</p>
+
+    @if (error()) { <div class="auth-card__error" role="alert">{{ error() }}</div> }
+
+    <form [formGroup]="form" (ngSubmit)="submit()" class="auth-form">
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" type="email" formControlName="email" placeholder="you@example.com" autocomplete="email" />
+        @if (form.controls.email.invalid && form.controls.email.touched) {
+          <span class="field__error">Enter a valid email address.</span>
+        }
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="password-field">
+          <input id="password" [type]="showPassword() ? 'text' : 'password'" formControlName="password" placeholder="••••••••" autocomplete="current-password" />
+          <button class="password-field__toggle" type="button" (click)="togglePasswordVisibility()" [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'" [attr.aria-pressed]="showPassword()">
+            <lucide-angular [img]="showPassword() ? eyeOffIcon : eyeIcon" [size]="17" />
+          </button>
+        </div>
+        @if (form.controls.password.invalid && form.controls.password.touched) {
+          <span class="field__error">Password is required.</span>
+        }
+      </div>
+
+      @if (requiresTwoFactor()) {
+        <div class="field">
+          <label for="twoFactorCode">Authenticator or recovery code</label>
+          <input id="twoFactorCode" type="text" formControlName="twoFactorCode" autocomplete="one-time-code" inputmode="numeric" />
+        </div>
+      }
+
+      <button type="submit" class="btn btn--primary auth-form__submit" [disabled]="submitting()">
+        {{ submitting() ? 'Signing in...' : 'Sign In' }}
+      </button>
+    </form>
+
+    <p class="auth-card__footer">
+      <a routerLink="/forgot-password">Forgot password?</a><br />
+      Don't have an account? <a routerLink="/register">Create one</a>
+    </p>
+  </div>
+</div>

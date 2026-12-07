@@ -1,0 +1,26 @@
+.comment-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+
+.comment-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.comment-item__top { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 6px; }
+.comment-item__author { font-weight: 600; color: var(--text-primary); }
+.comment-item__time { color: var(--text-tertiary); }
+.comment-item__content { font-size: 13px; color: var(--text-secondary); margin: 0 0 8px; }
+.comment-item__task { font-size: 12px; color: var(--color-primary); text-decoration: none; font-weight: 600; }
+.comment-item__task:hover { text-decoration: underline; }
+
+.comment-item {
+  transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+.comment-item:hover {
+  background: #fdfbff;
+  border-color: color-mix(in srgb, var(--color-primary) 12%, var(--border));
+  box-shadow: 0 3px 9px rgba(76, 48, 120, 0.045);
+}
+

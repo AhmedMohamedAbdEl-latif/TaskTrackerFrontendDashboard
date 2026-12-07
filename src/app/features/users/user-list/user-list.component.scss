@@ -1,0 +1,96 @@
+.users-note {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  margin: -8px 0 16px;
+}
+
+.toolbar { margin-bottom: 16px; }
+
+.toolbar__search {
+  padding: 9px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-primary);
+  font-size: 13px;
+  width: 100%;
+  max-width: 320px;
+}
+
+.user-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+.user-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  border-radius: 12px;
+  padding: 14px;
+
+  &:hover { border-color: var(--color-primary); }
+}
+
+.user-card__link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+  text-decoration: none;
+  color: inherit;
+}
+
+.user-card__edit {
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-primary);
+  text-decoration: none;
+  padding: 4px 8px;
+}
+
+.user-card__edit:hover { text-decoration: underline; }
+
+.user-card__avatar {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: #fff;
+  font-weight: 700;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.user-card__info { display: flex; flex-direction: column; min-width: 0; }
+.user-card__name { font-weight: 600; font-size: 13px; color: var(--text-primary); }
+.user-card__email { font-size: 12px; color: var(--text-tertiary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.user-card__role { font-size: 11px; color: var(--color-primary); font-weight: 600; margin-top: 2px; }
+
+.user-card {
+  transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+.user-card:hover {
+  background: linear-gradient(135deg, #fff 0%, #fdfbff 100%);
+  border-color: color-mix(in srgb, var(--color-primary) 20%, var(--border));
+  box-shadow: 0 6px 16px rgba(76, 48, 120, 0.075);
+  transform: translateY(-1px);
+}
+.user-card__edit {
+  border-radius: 7px;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+.user-card__edit:hover {
+  background: var(--surface-muted);
+  color: var(--color-primary-hover);
+  text-decoration: none;
+}
+

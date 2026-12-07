@@ -1,0 +1,34 @@
+<app-page-header title="Edit User" subtitle="Update this user's details.">
+  <a actions routerLink="/users" class="btn btn--secondary">Cancel</a>
+</app-page-header>
+
+@if (error()) {
+  <app-error-state [message]="error()!" (retry)="ngOnInit()" />
+} @else if (!loading()) {
+  <form class="user-form panel" [formGroup]="form" (ngSubmit)="submit()">
+    <div class="field">
+      <label for="name">Full Name</label>
+      <input id="name" type="text" formControlName="name" placeholder="e.g. Sara Mostafa" />
+      @if (form.controls.name.invalid && form.controls.name.touched) {
+        <span class="field__error">Name is required.</span>
+      }
+    </div>
+
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" type="email" formControlName="email" placeholder="sara@example.com" />
+      @if (form.controls.email.errors?.['required'] && form.controls.email.touched) {
+        <span class="field__error">Email is required.</span>
+      }
+      @if (form.controls.email.errors?.['email'] && form.controls.email.touched) {
+        <span class="field__error">Enter a valid email address.</span>
+      }
+    </div>
+
+    <div class="user-form__actions">
+      <button type="submit" class="btn btn--primary" [disabled]="saving()">
+        {{ saving() ? 'Saving...' : 'Save Changes' }}
+      </button>
+    </div>
+  </form>
+}

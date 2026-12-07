@@ -1,0 +1,109 @@
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 64px;
+  padding: 0 20px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.topbar__left { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+
+.topbar__title { font-size: 18px; font-weight: 700; color: var(--text-primary); margin: 0; }
+
+.topbar__icon-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+
+  &:hover { background: var(--surface-hover); color: var(--text-primary); }
+  &:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+}
+
+.topbar__dot {
+  position: absolute;
+  top: 7px;
+  right: 8px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-danger);
+}
+
+.topbar__right { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+
+.topbar__profile { position: relative; }
+
+.topbar__profile-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--text-secondary);
+
+  &:hover { background: var(--surface-hover); }
+}
+
+.topbar__avatar {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.topbar__profile-text { display: flex; flex-direction: column; align-items: flex-start; }
+.topbar__name { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+.topbar__role { font-size: 11px; color: var(--text-tertiary); }
+
+.topbar__menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 160px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: var(--shadow-md);
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+
+  button {
+    text-align: left;
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: none;
+    background: transparent;
+    font-size: 13px;
+    color: var(--text-primary);
+    cursor: pointer;
+
+    &:hover:not(:disabled) { background: var(--surface-hover); }
+    &:disabled { color: var(--text-tertiary); cursor: not-allowed; }
+  }
+}
+
+@media (max-width: 700px) {
+  .topbar__profile-text { display: none; }
+}
+

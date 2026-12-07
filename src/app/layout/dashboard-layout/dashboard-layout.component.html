@@ -1,0 +1,11 @@
+<div class="app-shell">
+  <app-sidebar [collapsed]="sidebarCollapsed()" [mobileOpen]="mobileMenuOpen()" (closeMobile)="mobileMenuOpen.set(false)" />
+
+  <div class="app-shell__main">
+    <app-dashboard-header [pageTitle]="pageTitle()" (toggleSidebar)="toggleSidebar()" />
+    <main class="app-shell__content">
+      <router-outlet />
+    </main>
+  </div>
+</div>
+
