@@ -111,7 +111,7 @@ export class TaskFormComponent implements OnInit {
         this.projectOwnerId.set(access.ownerId); this.projectPermissions.set(new Set(access.permissionKeys));
         const allowed = this.isAdmin() || access.ownerId === Number(this.authService.currentUser()?.userId);
         const requiredPermission = this.isEditMode() ? 'Tasks.Edit' : 'Tasks.Create';
-        if (!allowed || !access.permissionKeys.includes(requiredPermission)) { this.error.set('You do not have permission to manage tasks in this project.'); this.membersLoading.set(false); return; }
+        if (!allowed || (!this.isAdmin() && !access.permissionKeys.includes(requiredPermission))) { this.error.set('You do not have permission to manage tasks in this project.'); this.membersLoading.set(false); return; }
         this.projectService.getMembers(projectId).subscribe({
           next: members => { this.users.set(members.map(member => ({ id: member.userId, name: member.name, email: member.email, isActive: true, isSuperAdmin: false }))); if (currentAssigneeId) this.form.controls.assignedUserId.setValue(currentAssigneeId); this.membersLoading.set(false); },
           error: err => { this.error.set(this.errorHandler.toFriendlyError(err).message); this.membersLoading.set(false); }

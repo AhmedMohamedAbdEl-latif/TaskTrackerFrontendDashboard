@@ -37,6 +37,7 @@ export const routes: Routes = [
       { path: 'projects/archived', loadComponent: () => import('./features/projects/archived-projects/archived-projects.component').then(m => m.ArchivedProjectsComponent) },
       {
         path: 'projects/create',
+        canActivate: [adminGuard],
         loadComponent: () => import('./features/projects/project-form/project-form.component').then(m => m.ProjectFormComponent)
       },
       {

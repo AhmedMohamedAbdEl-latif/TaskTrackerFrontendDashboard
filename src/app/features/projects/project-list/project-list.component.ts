@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { forkJoin } from 'rxjs';
 
 import { ProjectService } from '../../../core/services/project.service';
@@ -27,6 +27,7 @@ export class ProjectListComponent implements OnInit {
   private taskService = inject(TaskService);
   private errorHandler = inject(ApiErrorHandlerService);
   private authService = inject(AuthService);
+  private router = inject(Router);
 
   readonly isAdmin = this.authService.isAdmin;
   readonly currentUserId = () => Number(this.authService.currentUser()?.userId);
@@ -87,6 +88,7 @@ export class ProjectListComponent implements OnInit {
   }
 
   canArchive(project: Project): boolean { return this.isAdmin() || project.ownerId === this.currentUserId(); }
+  createProject(): void { void this.router.navigate(['/projects/create']); }
   archive(project: Project): void {
     if (!confirm(`Archive “${project.name}”? Members will be detached and can join another project.`)) return;
     this.archiving.set(project.id);

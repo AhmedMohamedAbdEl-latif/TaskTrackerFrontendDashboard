@@ -18,19 +18,25 @@
       }
     </div>
 
-    @if (isSuperAdmin() && !isEditMode()) { <div class="field">
-      <label for="ownerId">Owner</label>
-      <select id="ownerId" formControlName="ownerId">
-        <option [ngValue]="null" disabled>Select an owner</option>
-        @for (u of users(); track u.id) { @if (u.isActive) { <option [ngValue]="u.id">{{ u.name }}</option> } }
-      </select>
-      @if (form.controls.ownerId.invalid && form.controls.ownerId.touched) {
-        <span class="field__error">Owner is required.</span>
+    @if (isSuperAdmin() && !isEditMode()) {
+      @if (users().length > 0) {
+        <div class="field">
+          <label for="ownerId">Owner</label>
+          <select id="ownerId" formControlName="ownerId">
+            <option [ngValue]="null" disabled>Select an owner</option>
+            @for (u of users(); track u.id) { @if (u.isActive) { <option [ngValue]="u.id">{{ u.name }}</option> } }
+          </select>
+          @if (form.controls.ownerId.invalid && form.controls.ownerId.touched) {
+            <span class="field__error">Owner is required.</span>
+          }
+        </div>
+      } @else {
+        <p class="field__error" role="status">No eligible owner is available. Register or reactivate a regular user who is not already assigned to an active project.</p>
       }
-    </div> }
+    }
 
     <div class="project-form__actions">
-      <button type="submit" class="btn btn--primary" [disabled]="saving()">
+      <button type="submit" class="btn btn--primary" [disabled]="saving() || (isSuperAdmin() && !isEditMode() && users().length === 0)">
         {{ saving() ? 'Saving...' : (isEditMode() ? 'Save Changes' : 'Create Project') }}
       </button>
     </div>
