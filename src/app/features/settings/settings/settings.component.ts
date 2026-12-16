@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 
 import { PageHeaderComponent } from '../../../shared/page-header/page-header.component';
@@ -12,7 +11,7 @@ import { ApiErrorHandlerService } from '../../../core/services/api-error-handler
 @Component({
   selector: 'app-settings',
   standalone: true,
-  imports: [ReactiveFormsModule, FormsModule, RouterLink, PageHeaderComponent],
+  imports: [ReactiveFormsModule, RouterLink, PageHeaderComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './settings.component.html',
   styleUrl: './settings.component.scss'
@@ -41,11 +40,6 @@ export class SettingsComponent implements OnInit {
     name: ['', Validators.required],
     email: ['', [Validators.required, Validators.email]]
   });
-
-  // UI-only — no preferences API exists yet (see class doc comment above).
-  emailNotifications = signal(true);
-  overdueReminders = signal(true);
-  weeklyDigest = signal(false);
 
   private get userId(): number {
     return Number(this.currentUser()?.userId);

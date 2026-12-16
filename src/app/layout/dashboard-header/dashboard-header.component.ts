@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, input, output, signal } from '@angular/core';
 import { Router } from '@angular/router';
-import { LucideAngularModule, Menu, Bell, ChevronDown } from 'lucide-angular';
+import { LucideAngularModule, Menu, ChevronDown } from 'lucide-angular';
 import { AuthService } from '../../core/auth/auth.service';
 
 @Component({
@@ -19,7 +19,6 @@ export class DashboardHeaderComponent {
   toggleSidebar = output<void>();
 
   readonly menuIcon = Menu;
-  readonly bellIcon = Bell;
   readonly chevronIcon = ChevronDown;
 
   readonly currentUser = this.authService.currentUser;

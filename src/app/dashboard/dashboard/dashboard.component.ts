@@ -75,21 +75,8 @@ export class DashboardComponent implements OnInit {
     return computeTaskStats(this.scopedTasks());
   });
 
-  /**
-   * Admin: every project. Member: only the projects their assigned tasks
-   * belong to — an unrelated project isn't meaningful on a personal
-   * dashboard.
-   */
-  readonly projectsList = computed(() => {
-    if (this.isAdmin()) return this.projects();
-
-    const userId = Number(this.currentUser()?.userId);
-    const myProjectIds = new Set([
-      ...this.scopedTasks().map(t => t.projectId),
-      ...this.projects().filter(project => project.ownerId === userId).map(project => project.id)
-    ]);
-    return this.projects().filter(p => myProjectIds.has(p.id));
-  });
+  /** The API returns all projects this account is allowed to read. */
+  readonly projectsList = computed(() => this.projects());
 
   readonly usersList = computed(() => this.users());
 

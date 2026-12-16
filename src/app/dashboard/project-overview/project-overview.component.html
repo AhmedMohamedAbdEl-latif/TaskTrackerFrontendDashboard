@@ -9,7 +9,7 @@
   @if (loading()) {
     <app-skeleton variant="list" [count]="4" />
   } @else if (projects().length === 0) {
-    <app-empty-state [title]="emptyTitle()" [subtitle]="emptySubtitle()" [actionLabel]="emptyActionLabel()" />
+    <app-empty-state [title]="emptyTitle()" [subtitle]="emptySubtitle()" [actionLabel]="emptyActionLabel()" (action)="createProject()" />
   } @else {
     <ul class="project-list">
       @for (p of projects(); track p.project.id) {

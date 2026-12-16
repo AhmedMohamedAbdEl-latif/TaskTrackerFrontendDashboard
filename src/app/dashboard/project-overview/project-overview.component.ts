@@ -1,5 +1,5 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { ChangeDetectionStrategy, Component, input, inject } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
 import { ProgressBarComponent } from '../../shared/progress-bar/progress-bar.component';
 import { SkeletonComponent } from '../../shared/skeleton/skeleton.component';
 import { EmptyStateComponent } from '../../shared/empty-state/empty-state.component';
@@ -14,6 +14,7 @@ import { ProjectProgress } from '../../core/models';
   styleUrl: './project-overview.component.scss'
 })
 export class ProjectOverviewComponent {
+  private router = inject(Router);
   projects = input<ProjectProgress[]>([]);
   loading = input(false);
   heading = input('Project Overview');
@@ -25,4 +26,8 @@ export class ProjectOverviewComponent {
   emptyTitle = input('No projects yet');
   emptySubtitle = input('Create your first project to get started.');
   emptyActionLabel = input('Create Project');
+
+  createProject(): void {
+    void this.router.navigate(['/projects/create']);
+  }
 }

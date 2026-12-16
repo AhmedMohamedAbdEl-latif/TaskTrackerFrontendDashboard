@@ -31,16 +31,6 @@
   &:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
 }
 
-.topbar__dot {
-  position: absolute;
-  top: 7px;
-  right: 8px;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--color-danger);
-}
-
 .topbar__right { display: flex; align-items: center; gap: 8px; margin-left: auto; }
 
 .topbar__profile { position: relative; }

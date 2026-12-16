@@ -38,7 +38,7 @@
         [heading]="isAdmin() ? 'Project Overview' : 'My Projects'"
         [caption]="isAdmin() ? '' : 'Progress reflects all tasks in each project, not only yours.'"
         [emptyTitle]="isAdmin() ? 'No projects yet' : 'No projects assigned'"
-        [emptySubtitle]="isAdmin() ? 'Create your first project to get started.' : 'Projects appear here once tasks are assigned to you.'"
+        [emptySubtitle]="isAdmin() ? 'Create your first project to get started.' : 'Projects appear here after a SuperAdmin assigns you a role with project access.'"
         [emptyActionLabel]="isAdmin() ? 'Create Project' : ''" />
     </div>
 

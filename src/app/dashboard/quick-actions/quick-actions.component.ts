@@ -22,15 +22,14 @@ export class QuickActionsComponent {
   private authService = inject(AuthService);
 
   private readonly allActions: QuickAction[] = [
-    { label: 'Create Project', route: '/projects/create', icon: FolderPlus },
-    { label: 'Create Task', route: '/tasks/create', icon: ListPlus },
-    { label: 'Add Comment', route: '/comments', icon: MessageSquarePlus },
+    { label: 'Create Project', route: '/projects/create', icon: FolderPlus, adminOnly: true },
+    { label: 'Create Task', route: '/tasks/create', icon: ListPlus, adminOnly: true },
+    { label: 'Add Comment', route: '/comments', icon: MessageSquarePlus, adminOnly: true },
     { label: 'View Tasks', route: '/tasks', icon: ListChecks },
     { label: 'View Projects', route: '/projects', icon: FolderKanban }
   ];
 
-  // Hiding is UX only — /projects/create and /tasks/create are also
-  // protected by adminGuard at the route level.
+  // Hiding is UX only; the create-project route and API enforce SuperAdmin.
   readonly actions = computed(() =>
     this.allActions.filter(a => !a.adminOnly || this.authService.isAdmin())
   );

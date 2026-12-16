@@ -8,7 +8,7 @@
       <div class="profile-avatar">{{ initials(user.name ?? user.email ?? 'U') }}</div>
       <div>
         <div class="profile-name">{{ user.name ?? user.email ?? 'User' }}</div>
-        <div class="profile-role">{{ user.role ?? 'Project Member' }}</div>
+        <div class="profile-role">{{ user.role === 'SuperAdmin' ? 'SuperAdmin' : 'User' }}</div>
       </div>
     </div>
   }
@@ -51,61 +51,6 @@
   } @else {
     <p class="panel__hint">Sign in again if your profile does not refresh immediately.</p>
   }
-</section>
-
-<section class="panel">
-  <h2 class="panel__title">Notifications</h2>
-  <p class="panel__hint panel__hint--top">
-    UI-only for now — there's no notification preferences API yet, so these aren't saved between sessions.
-  </p>
-
-  <div class="toggle-row">
-    <div>
-      <span class="toggle-row__label">Email notifications</span>
-      <span class="toggle-row__hint">Get an email when a task is assigned to you.</span>
-    </div>
-    <button
-      type="button"
-      class="switch"
-      [class.switch--on]="emailNotifications()"
-      role="switch"
-      [attr.aria-checked]="emailNotifications()"
-      (click)="emailNotifications.set(!emailNotifications())">
-      <span class="switch__thumb"></span>
-    </button>
-  </div>
-
-  <div class="toggle-row">
-    <div>
-      <span class="toggle-row__label">Overdue reminders</span>
-      <span class="toggle-row__hint">Remind me about tasks that are overdue.</span>
-    </div>
-    <button
-      type="button"
-      class="switch"
-      [class.switch--on]="overdueReminders()"
-      role="switch"
-      [attr.aria-checked]="overdueReminders()"
-      (click)="overdueReminders.set(!overdueReminders())">
-      <span class="switch__thumb"></span>
-    </button>
-  </div>
-
-  <div class="toggle-row">
-    <div>
-      <span class="toggle-row__label">Weekly digest</span>
-      <span class="toggle-row__hint">A summary of activity across all your projects.</span>
-    </div>
-    <button
-      type="button"
-      class="switch"
-      [class.switch--on]="weeklyDigest()"
-      role="switch"
-      [attr.aria-checked]="weeklyDigest()"
-      (click)="weeklyDigest.set(!weeklyDigest())">
-      <span class="switch__thumb"></span>
-    </button>
-  </div>
 </section>
 
 <section class="panel">

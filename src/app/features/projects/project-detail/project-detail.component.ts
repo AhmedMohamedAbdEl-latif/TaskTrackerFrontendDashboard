@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { DatePipe } from '@angular/common';
 import { catchError, forkJoin, of, switchMap } from 'rxjs';
 
@@ -30,6 +30,7 @@ import { ErrorStateComponent } from '../../../shared/error-state/error-state.com
 })
 export class ProjectDetailComponent implements OnInit {
   private route = inject(ActivatedRoute);
+  private router = inject(Router);
   private projectService = inject(ProjectService);
   private taskService = inject(TaskService);
   private userService = inject(UserService);
@@ -54,6 +55,10 @@ export class ProjectDetailComponent implements OnInit {
   readonly progressPercent = computed(() =>
     this.totalTasks() === 0 ? 0 : Math.round((this.completedTasks() / this.totalTasks()) * 100)
   );
+
+  createTask(projectId: number): void {
+    void this.router.navigate(['/tasks/create'], { queryParams: { projectId } });
+  }
 
   ngOnInit(): void {
     this.load();

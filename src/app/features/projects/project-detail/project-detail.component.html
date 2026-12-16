@@ -1,11 +1,11 @@
 @if (project(); as p) {
   <app-page-header [title]="p.name" [subtitle]="'Project #' + p.id">
     <ng-container actions>
-      @if (permissions().has('Members.Read')) { <a [routerLink]="['/projects', p.id, 'members']" class="btn btn--secondary">Members</a> }
-      @if (permissions().has('Reports.Read')) { <a [routerLink]="['/projects', p.id, 'reports']" class="btn btn--secondary">Report</a> }
-      @if (permissions().has('Audit.Read')) { <a [routerLink]="['/projects', p.id, 'audit']" class="btn btn--secondary">Activity</a> }
-      @if (canManageProject() && permissions().has('Projects.Update')) { <a [routerLink]="['/projects', p.id, 'edit']" class="btn btn--secondary">Edit</a> }
-      @if (canManageProject() && permissions().has('Tasks.Create')) { <a [routerLink]="['/tasks/create']" [queryParams]="{ projectId: p.id }" class="btn btn--primary">+ New Task</a> }
+      @if (isAdmin() || permissions().has('Members.Read')) { <a [routerLink]="['/projects', p.id, 'members']" class="btn btn--secondary">Members</a> }
+      @if (isAdmin() || permissions().has('Reports.Read')) { <a [routerLink]="['/projects', p.id, 'reports']" class="btn btn--secondary">Report</a> }
+      @if (isAdmin() || permissions().has('Audit.Read')) { <a [routerLink]="['/projects', p.id, 'audit']" class="btn btn--secondary">Activity</a> }
+      @if (canManageProject() && (isAdmin() || permissions().has('Projects.Update'))) { <a [routerLink]="['/projects', p.id, 'edit']" class="btn btn--secondary">Edit</a> }
+      @if (canManageProject() && (isAdmin() || permissions().has('Tasks.Create'))) { <a [routerLink]="['/tasks/create']" [queryParams]="{ projectId: p.id }" class="btn btn--primary">+ New Task</a> }
     </ng-container>
   </app-page-header>
 
@@ -32,7 +32,7 @@
   <section class="panel">
     <h2 class="panel__title">Tasks in this project</h2>
     @if (tasks().length === 0) {
-      <app-empty-state title="No tasks in this project yet" actionLabel="Create Task" />
+      <app-empty-state title="No tasks in this project yet" [actionLabel]="(isAdmin() || permissions().has('Tasks.Create')) ? 'Create Task' : ''" (action)="createTask(p.id)" />
     } @else {
       <table class="task-table">
         <thead>

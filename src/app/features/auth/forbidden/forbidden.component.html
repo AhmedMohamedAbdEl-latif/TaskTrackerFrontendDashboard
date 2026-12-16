@@ -2,7 +2,7 @@
   <h1>403 — Not Authorized</h1>
   <p>
     @if (authService.currentUser(); as u) {
-      Your account ({{ u.role ?? 'Project Member' }}) doesn't have permission to view this page.
+      Your account ({{ u.role ?? 'User' }}) doesn't have permission to view this page.
     } @else {
       You don't have permission to view this page.
     }

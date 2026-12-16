@@ -20,7 +20,7 @@
   } @else if (projectCards().length === 0) {
     <app-empty-state
       [title]="isAdmin() ? 'No projects yet' : 'No projects assigned yet'"
-      [subtitle]="isAdmin() ? 'Create your first project to get started.' : 'Ask a SuperAdmin to create a project and add you as a member.'"
+      [subtitle]="isAdmin() ? 'Create your first project to get started.' : 'Ask a SuperAdmin to add you to a project and assign you a role.'"
       [actionLabel]="isAdmin() ? 'Create Project' : ''"
       (action)="createProject()" />
   } @else {
