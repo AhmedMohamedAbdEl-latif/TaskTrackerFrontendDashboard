@@ -1,4 +1,4 @@
 export const environment = {
   production: true,
-  apiUrl: '/api'
+  apiUrl: 'https://tasktracker-api-ahmed-2026-hyfabjaeavf5dpd0.italynorth-01.azurewebsites.net/api'
 };
