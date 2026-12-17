@@ -55,14 +55,13 @@ export class TaskDetailComponent implements OnInit {
 
   readonly canEditTask = computed(() => {
     const t = this.task();
-    const user = this.authService.currentUser();
-    if (!t || !user) return false;
-    return this.isAdmin() || (this.projectOwnerId() === Number(user.userId) && this.permissions().has('Tasks.Edit'));
+    if (!t || !this.authService.currentUser()) return false;
+    return this.isAdmin() || this.permissions().has('Tasks.Edit');
   });
-  readonly canChangeStatus = computed(() => this.canEditTask() && this.permissions().has('Tasks.ChangeStatus'));
-  readonly canCancel = computed(() => this.canEditTask() && this.permissions().has('Tasks.Cancel') && [TaskStatus.ToDo, TaskStatus.InProgress].includes(this.task()?.status ?? TaskStatus.Done));
-  readonly canReopen = computed(() => this.canEditTask() && this.permissions().has('Tasks.ReopenCancelled') && this.task()?.status === TaskStatus.Cancelled);
-  readonly canDeleteTask = computed(() => this.canEditTask() && this.permissions().has('Tasks.Delete'));
+  readonly canChangeStatus = computed(() => this.isAdmin() || this.permissions().has('Tasks.ChangeStatus'));
+  readonly canCancel = computed(() => (this.isAdmin() || this.permissions().has('Tasks.Cancel')) && [TaskStatus.ToDo, TaskStatus.InProgress].includes(this.task()?.status ?? TaskStatus.Done));
+  readonly canReopen = computed(() => (this.isAdmin() || this.permissions().has('Tasks.ReopenCancelled')) && this.task()?.status === TaskStatus.Cancelled);
+  readonly canDeleteTask = computed(() => this.isAdmin() || this.permissions().has('Tasks.Delete'));
   readonly canComment = computed(() => this.permissions().has('Comments.Create'));
   canEditComment(comment: Comment): boolean { return Number(this.authService.currentUser()?.userId) === comment.userId && this.permissions().has('Comments.UpdateOwn'); }
   canDeleteComment(comment: Comment): boolean { return Number(this.authService.currentUser()?.userId) === comment.userId && this.permissions().has('Comments.DeleteOwn'); }

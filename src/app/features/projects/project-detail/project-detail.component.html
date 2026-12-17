@@ -5,7 +5,7 @@
       @if (isAdmin() || permissions().has('Reports.Read')) { <a [routerLink]="['/projects', p.id, 'reports']" class="btn btn--secondary">Report</a> }
       @if (isAdmin() || permissions().has('Audit.Read')) { <a [routerLink]="['/projects', p.id, 'audit']" class="btn btn--secondary">Activity</a> }
       @if (canManageProject() && (isAdmin() || permissions().has('Projects.Update'))) { <a [routerLink]="['/projects', p.id, 'edit']" class="btn btn--secondary">Edit</a> }
-      @if (canManageProject() && (isAdmin() || permissions().has('Tasks.Create'))) { <a [routerLink]="['/tasks/create']" [queryParams]="{ projectId: p.id }" class="btn btn--primary">+ New Task</a> }
+      @if (isAdmin() || permissions().has('Tasks.Create')) { <a [routerLink]="['/tasks/create']" [queryParams]="{ projectId: p.id }" class="btn btn--primary">+ New Task</a> }
     </ng-container>
   </app-page-header>
 

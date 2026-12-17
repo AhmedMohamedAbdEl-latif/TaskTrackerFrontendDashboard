@@ -35,7 +35,7 @@ export class ProjectMembersComponent implements OnInit {
   projectOwnerId = signal<number | null>(null);
   selectedUserId: number | null = null; selectedRoleId: number | null = null; busy = signal(false); error = signal<string | null>(null);
   private canManageProject = () => this.auth.isAdmin() || this.projectOwnerId() === Number(this.auth.currentUser()?.userId);
-  canManageMembers = () => this.auth.isAdmin() || (this.canManageProject() && this.permissions().has('Members.Manage')); canAssignRoles = () => this.auth.isAdmin(); canTransferOwnership = () => this.auth.isAdmin() || (this.canManageProject() && this.permissions().has('Projects.TransferOwnership'));
+  canManageMembers = () => this.auth.isAdmin(); canAssignRoles = () => this.auth.isAdmin(); canTransferOwnership = () => this.canManageProject() && (this.auth.isAdmin() || this.permissions().has('Projects.TransferOwnership'));
   ngOnInit(): void { this.load(); }
   load(): void {
     this.error.set(null);
