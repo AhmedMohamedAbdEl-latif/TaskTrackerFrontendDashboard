@@ -72,6 +72,31 @@ lucide-angular svg { display: block; stroke-width: 1.9; }
   padding: 9px 12px; border-radius: 9px; border: 1px solid var(--border);
   background: var(--surface); color: var(--text-primary); font: inherit; font-size: 13px;
 }
+.field select, .member-actions select, .filter-bar__select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2366677b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 15px;
+  padding-right: 38px;
+  cursor: pointer;
+}
+.member-actions select { padding-right: 34px; background-position: right 10px center; }
+.field select:disabled, .member-actions select:disabled, .filter-bar__select:disabled { cursor: not-allowed; opacity: .65; }
+[dir='rtl'] .field select, [dir='rtl'] .member-actions select, [dir='rtl'] .filter-bar__select {
+  background-position: left 12px center;
+  padding-right: 12px;
+  padding-left: 38px;
+}
+.filter-bar select.filter-bar__select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2366677b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 15px;
+  padding-right: 38px;
+}
+[dir='rtl'] .filter-bar select.filter-bar__select { background-position: left 12px center; padding-right: 12px; padding-left: 38px; }
 .field input:focus, .field select:focus, .field textarea:focus, .member-actions select:focus {
   outline: 2px solid color-mix(in srgb, var(--color-primary) 20%, transparent);
   border-color: color-mix(in srgb, var(--color-primary) 55%, var(--border));
