@@ -14,6 +14,7 @@ import { AuthService } from '../../../core/auth/auth.service';
 <app-page-header title="Project members" subtitle="SuperAdmins add users and assign their project role."><a actions [routerLink]="['/projects', projectId]" class="btn btn--secondary">Back to project</a></app-page-header>
 @if (error()) { <div class="panel" role="alert">{{ error() }}</div> }
 @if (isAdmin()) { <section class="panel"><h2 class="panel__title">Add member and assign role</h2>
+  <p class="panel__hint">To make this user the project owner, add them here first, then choose “Make owner” beside their name.</p>
   @if (availableUsers().length) { <div class="field"><label for="user">Available user</label><select id="user" [(ngModel)]="selectedUserId"><option [ngValue]="null">Select user</option>@for (user of availableUsers(); track user.id) { <option [ngValue]="user.id">{{ user.name }} ({{ user.email }})</option> }</select></div>
     @if (roles().length) { <div class="field"><label for="role">Assign role</label><select id="role" [(ngModel)]="selectedRoleId"><option [ngValue]="null">Select a role</option>@for (role of roles(); track role.id) { <option [ngValue]="role.id">{{ role.name }}</option> }</select></div>
       <button class="btn btn--primary" [disabled]="busy() || !selectedUserId || !selectedRoleId" (click)="addMember()">Add to project</button>
@@ -40,7 +41,6 @@ export class ProjectMembersComponent implements OnInit {
     this.error.set(null);
     this.api.getMyPermissions(this.projectId).pipe(switchMap(access => {
       this.projectOwnerId.set(access.ownerId); this.permissions.set(new Set(access.permissionKeys));
-      const ownerCanManage = this.canManageProject();
       return forkJoin({ members: this.api.getMembers(this.projectId), users: this.auth.isAdmin() ? this.api.getAvailableMembers(this.projectId) : of([] as User[]), roles: this.auth.isAdmin() ? this.api.getAssignableRoles(this.projectId) : of([] as AccessRole[]) });
     })).subscribe({ next: x => { this.members.set(x.members); this.availableUsers.set(x.users); this.roles.set(x.roles); }, error: e => this.error.set(this.errors.toFriendlyError(e).message) });
   }

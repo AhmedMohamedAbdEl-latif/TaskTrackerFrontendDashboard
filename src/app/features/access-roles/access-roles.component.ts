@@ -12,7 +12,7 @@ import { PageHeaderComponent } from '../../shared/page-header/page-header.compon
 <section class="panel">
   <h2 class="panel__title">{{ editingId() ? 'Edit role' : 'Create role' }}</h2>
   <div class="field"><label for="roleName">Role name</label><input id="roleName" [(ngModel)]="name" maxlength="80" /></div>
-  <p class="panel__hint">Only SuperAdmins can assign roles to project members.</p>
+  <p class="panel__hint">Only SuperAdmins can assign roles. Project Owner permissions are reserved for the system owner role; to make a user owner, add them to the project and choose “Make owner” on the Project members page.</p>
   <h3>Permissions</h3>
   <div class="permission-list">@for (permission of permissions(); track permission.key) {
     <label class="toggle-row"><span><strong>{{ permission.key }}</strong><small>{{ permission.description }} @if (permission.isOwnerOnly) { · Project Owner only }</small></span><input type="checkbox" [disabled]="permission.isOwnerOnly" [checked]="selected().has(permission.key)" (change)="toggle(permission.key, $any($event.target).checked)" /></label>
